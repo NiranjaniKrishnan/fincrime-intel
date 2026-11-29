@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: int_cases
+    columns:
+      - name: release_id
+        tests:
+          - unique
+          - not_null
+      - name: case_key
+        tests:
+          - unique

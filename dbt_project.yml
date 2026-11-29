@@ -4,7 +4,14 @@ profile: fincrime_intel
 
 model-paths: ["models"]
 
+vars:
+  schema_version: "v2.3"
+
 models:
   fincrime_intel:
     staging:
       +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table

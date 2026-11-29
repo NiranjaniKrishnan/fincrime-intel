@@ -5,3 +5,4 @@ sources:
     schema: main
     tables:
       - name: raw_doj_press_releases
+      - name: raw_extractions

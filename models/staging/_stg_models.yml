@@ -10,3 +10,9 @@ models:
       - name: release_date
         tests:
           - not_null
+  - name: stg_extractions
+    columns:
+      - name: release_id
+        tests:
+          - unique
+          - not_null
