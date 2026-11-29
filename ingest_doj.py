@@ -2,10 +2,11 @@ import json
 import time
 
 import duckdb
+from db import connect
 import requests
 
 URL = "https://www.justice.gov/api/v1/press_releases.json"
-DB_PATH = "fincrime.duckdb"
+# DB_PATH = "fincrime.duckdb"
 
 # ---- 1. Fetch (same as before) ----
 releases = []
@@ -19,7 +20,7 @@ for page in range(5):
 print(f"Fetched {len(releases)} releases")
 
 # ---- 2. Open the filing cabinet (creates the file if it doesn't exist) ----
-con = duckdb.connect(DB_PATH)
+con = connect()
 
 con.execute("""
     CREATE TABLE IF NOT EXISTS raw_doj_press_releases (

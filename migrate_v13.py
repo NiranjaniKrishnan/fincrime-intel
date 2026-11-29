@@ -1,6 +1,7 @@
 import duckdb
+from db import connect
 
-con = duckdb.connect("fincrime.duckdb")
+con = connect()
 
 con.begin()   # start a transaction: all steps succeed, or none happen
 

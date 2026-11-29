@@ -3,5 +3,5 @@ fincrime_intel:
   outputs:
     dev:
       type: duckdb
-      path: fincrime.duckdb
+      path: md:fincrime
       threads: 1

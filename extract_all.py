@@ -1,6 +1,7 @@
 import json
 
 import duckdb
+from db import connect
 from anthropic import Anthropic
 from dotenv import load_dotenv
 
@@ -10,7 +11,7 @@ MAX_PER_RUN = 25   # safety cap: never more than 25 Claude calls per run
 
 load_dotenv()
 client = Anthropic()
-con = duckdb.connect("fincrime.duckdb")
+con = connect()
 
 # ---------- 1. The drawer for filled-in forms ----------
 con.execute("""

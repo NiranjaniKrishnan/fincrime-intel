@@ -1,10 +1,10 @@
 import sys
 from datetime import date
 from pathlib import Path
-
+from db import connect
 import duckdb
 
-con = duckdb.connect("fincrime.duckdb", read_only=True)
+con = connect(read_only=True)
 
 
 def fetch_dicts(sql, params=None):

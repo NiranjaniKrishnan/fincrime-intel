@@ -1,6 +1,7 @@
 import duckdb
+from db import connect
 
-con = duckdb.connect("fincrime.duckdb", read_only=True)
+con = connect(read_only=True)
 
 con.sql("""
     SELECT

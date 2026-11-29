@@ -1,6 +1,7 @@
 import json
 
 import duckdb
+from db import connect
 from anthropic import Anthropic
 from dotenv import load_dotenv
 from extraction_config import MODEL, SCHEMA, INSTRUCTIONS
@@ -9,7 +10,7 @@ load_dotenv()
 client = Anthropic()
 
 # ---------- 1. Take one story from the cabinet ----------
-con = duckdb.connect("fincrime.duckdb", read_only=True)
+con = connect(read_only=True)
 release_id, release_date, title, body = con.execute("""
     SELECT release_id, release_date, title, body_text
     FROM int_doj_fincrime_candidates

@@ -1,4 +1,5 @@
 import duckdb
+from db import connect
 from anthropic import Anthropic
 from dotenv import load_dotenv
 
@@ -7,7 +8,7 @@ load_dotenv()
 client = Anthropic()
 
 # 2. Take the newest fincrime story out of the filing cabinet
-con = duckdb.connect("fincrime.duckdb", read_only=True)
+con = connect(read_only=True)
 title, body = con.execute("""
     SELECT title, body_text
     FROM int_doj_fincrime_candidates

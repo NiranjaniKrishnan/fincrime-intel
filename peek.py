@@ -1,6 +1,7 @@
 import duckdb
+from db import connect
 
-con = duckdb.connect("fincrime.duckdb", read_only=True)
+con = connect(read_only=True)
 
 # How many cases, and how many are in scope?
 con.sql("""
