@@ -1,11 +1,11 @@
 import json
 
 import duckdb
-from db import connect
+from pipeline.db import connect
 from anthropic import Anthropic
 from dotenv import load_dotenv
 
-from extraction_config import MODEL, SCHEMA, INSTRUCTIONS, SCHEMA_VERSION
+from pipeline.extraction_config import MODEL, SCHEMA, INSTRUCTIONS, SCHEMA_VERSION
 
 MAX_PER_RUN = 25   # safety cap: never more than 25 Claude calls per run
 

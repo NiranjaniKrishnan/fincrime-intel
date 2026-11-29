@@ -6,6 +6,7 @@ __pycache__/
 target/
 logs/
 dbt_packages/
+scratch/
 .user.yml
 
 # The database (rebuilt by running the pipeline; also too big)

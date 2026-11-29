@@ -12,11 +12,11 @@ DBT = str(Path(PYTHON).parent / "dbt")      # dbt from the same toolbox
 YESTERDAY = str(date.today() - timedelta(days=1))
 
 STEPS = [
-    ("Fetch new DOJ releases",          [PYTHON, "ingest_doj.py"]),
+    ("Fetch new DOJ releases",          [PYTHON, "-m", "pipeline.ingest_doj"]),
     ("Clean and flag candidates (dbt)", [DBT, "build"]),
-    ("Extract with Claude",             [PYTHON, "extract_all.py"]),
+    ("Extract with Claude",             [PYTHON, "-m", "pipeline.extract_all"]),
     ("Build analysis tables (dbt)",     [DBT, "build"]),
-    ("Write yesterday's brief",         [PYTHON, "build_brief.py", YESTERDAY]),
+    ("Write yesterday's brief",         [PYTHON, "-m", "pipeline.build_brief", YESTERDAY]),
 ]
 
 

@@ -1,7 +1,8 @@
 import duckdb
-from db import connect
+from pipeline.db import connect
 
 con = connect(read_only=True)
+OUTPUT_FILE = "evaluation/labels/heldout_new.csv"
 
 con.sql("""
     SELECT
@@ -22,9 +23,9 @@ con.sql("""
     WHERE e.schema_version = 'v2.3'
       AND e.release_id NOT IN (
           SELECT release_id
-          FROM read_csv('labels.csv', header = true, all_varchar = true)
+          FROM read_csv('evaluation/labels/dev_set.csv', header = true, all_varchar = true)
       )
     ORDER BY hash(e.release_id)
     LIMIT 15
-""").write_csv("labels_fresh.csv")
-print("Created labels_fresh.csv with 15 stories to label")
+""").write_csv(OUTPUT_FILE)
+print(f"Created {OUTPUT_FILE} with 15 stories to label")

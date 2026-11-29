@@ -2,7 +2,7 @@ import json
 import time
 
 import duckdb
-from db import connect
+from pipeline.db import connect
 import requests
 
 URL = "https://www.justice.gov/api/v1/press_releases.json"

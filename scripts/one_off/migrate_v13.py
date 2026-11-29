@@ -1,5 +1,5 @@
 import duckdb
-from db import connect
+from pipeline.db import connect
 
 con = connect()
 

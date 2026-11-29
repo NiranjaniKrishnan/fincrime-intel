@@ -1,7 +1,7 @@
 import sys
 from datetime import date
 from pathlib import Path
-from db import connect
+from pipeline.db import connect
 import duckdb
 
 con = connect(read_only=True)
