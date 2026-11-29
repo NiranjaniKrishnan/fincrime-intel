@@ -1,5 +1,5 @@
 MODEL = "claude-haiku-5-5"
-SCHEMA_VERSION = "v2.2"
+SCHEMA_VERSION = "v2.3"
 
 
 def pick_list(*options):
@@ -74,7 +74,9 @@ General rules:
 - action_type: the stage this release announces. "conviction" = found guilty at trial;
   "guilty plea" = the defendant admitted guilt.
 - entity_type: "broker-dealer" means a registered securities firm. A person is always
-  "individual", whatever industry they work in.
+  "individual", whatever industry they work in. If several people are charged together,
+  still use "individual". Use "other" only for an organization not in the list
+  (e.g. an ordinary company or nonprofit).
 
 Layer 1 - predicate_offenses:
 - List the underlying crimes. ALL types of fraud (healthcare, securities, insider trading,

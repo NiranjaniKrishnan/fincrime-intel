@@ -1,7 +1,7 @@
 import duckdb
 
 con = duckdb.connect("fincrime.duckdb", read_only=True)
-
+LABELS_FILE = "labels_fresh.csv"
 
 def as_list(column):
     """SQL to turn 'a; b' (or 'a, b') into a clean, sorted list. Blank becomes []."""
@@ -36,7 +36,7 @@ WITH labels AS (
         {as_list('my_predicates')}                       AS my_predicates,
         coalesce({yes_no('my_money_laundering')}, 'false') AS my_ml,
         {as_list('my_sanctions_regulatory')}             AS my_sanc
-    FROM read_csv('labels.csv', header = true, all_varchar = true)
+    FROM read_csv('{LABELS_FILE}', header = true, all_varchar = true)
 ),
 claude AS (
     SELECT
@@ -110,7 +110,7 @@ con.sql(COMPARE + """
         my_action, c_action,
         my_penalty, c_penalty
     FROM compared
-    WHERE schema_version = 'v2.2'
+    WHERE schema_version = 'v2.3'
       AND (NOT is_case_ok
            OR NOT coalesce(action_ok, true)
            OR NOT coalesce(entity_ok, true)
