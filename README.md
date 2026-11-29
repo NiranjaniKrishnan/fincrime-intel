@@ -37,14 +37,12 @@ This project automates the first pass: it filters, reads, classifies and validat
 
 ## ⚪ Other financial crime
 
-### John Tremaine Carter and Faruq Amir Khalil: indictment
 - **Typology:** fraud
 - **Summary (AI-generated):** Two Augusta-area men were arraigned in U.S. district court on charges including bank fraud, aggravated identity theft, possession of stolen mail and mail keys, and firearms offenses, and both pleaded not guilty. The allegations involve a mail theft scheme in which stolen checks and personal information were used to deposit counterfeit or altered checks and withdraw funds, causing losses to banks and individual victims.
 - **Source:** [Read the release](https://www.justice.gov/usao-sdga/pr/two-augusta-area-men-have-been-arraigned-identity-theft-possessing-stolen-mail-and)
 
-### Corey William Souther: guilty plea
 - **Typology:** fraud
-- **Summary (AI-generated):** Biloxi resident Corey William Souther pleaded guilty to one count of tax evasion after underreporting his 2015 taxable income by over $400,000 and causing a tax loss of at least $661,250 through a false return he provided to his preparer. He is scheduled to be sentenced on March 31, 2027, and faces a maximum of five years in prison and a fine of up to $250,000, but no penalty has been ordered yet.
+- **Summary (AI-generated):** Biloxi resident pleaded guilty to one count of tax evasion after underreporting his 2015 taxable income by over $400,000 and causing a tax loss of at least $661,250 through a false return he provided to his preparer. He is scheduled to be sentenced on March 31, 2027, and faces a maximum of five years in prison and a fine of up to $250,000, but no penalty has been ordered yet.
 - **Source:** [Read the release](https://www.justice.gov/usao-sdms/pr/biloxi-man-convicted-tax-evasion)
 ```
 
