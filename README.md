@@ -27,7 +27,7 @@ This project automates the first pass: it filters, reads, classifies and validat
 ## Sample output
 
 ```
-# FinCrime Daily Brief: 2026-11-24
+# FinCrime Daily Brief: 2026-11-27
 
 ## At a glance
 - **2** in-scope enforcement actions
@@ -46,7 +46,6 @@ This project automates the first pass: it filters, reads, classifies and validat
 - **Typology:** fraud
 - **Summary (AI-generated):** Biloxi resident Corey William Souther pleaded guilty to one count of tax evasion after underreporting his 2015 taxable income by over $400,000 and causing a tax loss of at least $661,250 through a false return he provided to his preparer. He is scheduled to be sentenced on March 31, 2027, and faces a maximum of five years in prison and a fine of up to $250,000, but no penalty has been ordered yet.
 - **Source:** [Read the release](https://www.justice.gov/usao-sdms/pr/biloxi-man-convicted-tax-evasion)
-
 ```
 
 ## Architecture
