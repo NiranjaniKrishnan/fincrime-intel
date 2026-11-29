@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: fct_enforcement_actions
+    columns:
+      - name: release_id
+        tests:
+          - unique
+          - not_null
+      - name: is_fincrime_in_scope
+        tests:
+          - not_null
+
+  - name: mart_ml_by_predicate
+    columns:
+      - name: predicate
+        tests:
+          - unique
+          - not_null

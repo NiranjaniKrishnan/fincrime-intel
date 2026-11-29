@@ -24,6 +24,6 @@ con.sql("""
           FROM read_csv('labels.csv', header = true, all_varchar = true)
       )
     ORDER BY hash(e.release_id)
-    LIMIT 10
+    LIMIT 15
 """).write_csv("labels_fresh.csv")
-print("Created labels_fresh.csv with 10 stories to label")
+print("Created labels_fresh.csv with 15 stories to label")
