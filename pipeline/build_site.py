@@ -43,10 +43,11 @@ IN_SCOPE = "FROM fct_enforcement_actions WHERE is_fincrime_in_scope"
 con = connect(read_only=True)
 
 # ---------- 1. Headline numbers ----------
-total, first_date, ml_tf, penalties = con.execute(f"""
+total, first_date, ml_tf, penalties, median_penalty = con.execute(f"""
     SELECT count(*), min(action_date),
            count_if(money_laundering OR terrorist_financing),
-           coalesce(sum(CASE WHEN evidence_valid THEN penalty_amount_usd END), 0)
+           coalesce(sum(CASE WHEN evidence_valid THEN penalty_amount_usd END), 0),
+           coalesce(median(CASE WHEN evidence_valid THEN penalty_amount_usd END), 0)
     {IN_SCOPE}
 """).fetchone()
 
