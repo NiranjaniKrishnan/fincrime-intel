@@ -24,27 +24,14 @@ This project automates the first pass: it filters, reads, classifies and validat
 - **Models** the results in dbt into a case-level fact table and analysis marts, with 19 automated data tests
 - **Publishes** a daily brief, money laundering and terrorist financing charges first
 
-## Sample output
 
-```
-# FinCrime Daily Brief: 2026-11-27
+## Live dashboard
 
-## At a glance
-- **2** in-scope enforcement actions
-- **0** with money laundering / terrorist financing charges
-- **0** sanctions / regulatory cases
-- **$0** in verified penalties
+**[niranjanikrishnan.github.io/fincrime-intel](https://niranjanikrishnan.github.io/fincrime-intel/)**: rebuilt every morning by the pipeline.
 
-## ⚪ Other financial crime
+![FinCrime Intel dashboard](docs/dashboard.png)
 
-- **Typology:** fraud
-- **Summary (AI-generated):** Two Augusta-area men were arraigned in U.S. district court on charges including bank fraud, aggravated identity theft, possession of stolen mail and mail keys, and firearms offenses, and both pleaded not guilty. The allegations involve a mail theft scheme in which stolen checks and personal information were used to deposit counterfeit or altered checks and withdraw funds, causing losses to banks and individual victims.
-- **Source:** [Read the release](https://www.justice.gov/usao-sdga/pr/two-augusta-area-men-have-been-arraigned-identity-theft-possessing-stolen-mail-and)
-
-- **Typology:** fraud
-- **Summary (AI-generated):** Biloxi resident pleaded guilty to one count of tax evasion after underreporting his 2015 taxable income by over $400,000 and causing a tax loss of at least $661,250 through a false return he provided to his preparer. He is scheduled to be sentenced on March 31, 2027, and faces a maximum of five years in prison and a fine of up to $250,000, but no penalty has been ordered yet.
-- **Source:** [Read the release](https://www.justice.gov/usao-sdms/pr/biloxi-man-convicted-tax-evasion)
-```
+The public dashboard shows only structured, non-identifying fields (action type, entity type, typology, countries, verified penalties) with links to the original DOJ releases. No names or AI-generated summaries are published. A separate private daily brief, with case summaries, is generated for personal use.
 
 ## Architecture
 
@@ -59,6 +46,7 @@ flowchart LR
     G --> H[fct_enforcement_actions]
     H --> I[mart_ml_by_predicate]
     H -->|build_brief| J[Daily brief]
+    H -->|build_site| K[Public dashboard<br/>GitHub Pages]
 ```
 
 | Layer | Tooling |
