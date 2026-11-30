@@ -1,3 +1,4 @@
+import os
 import json
 
 import duckdb
@@ -7,7 +8,7 @@ from dotenv import load_dotenv
 
 from pipeline.extraction_config import MODEL, SCHEMA, INSTRUCTIONS, SCHEMA_VERSION
 
-MAX_PER_RUN = 25   # safety cap: never more than 25 Claude calls per run
+MAX_PER_RUN = int(os.getenv("MAX_PER_RUN", "25"))
 
 load_dotenv()
 client = Anthropic()
