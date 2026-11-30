@@ -17,6 +17,7 @@ STEPS = [
     ("Extract with Claude",             [PYTHON, "-m", "pipeline.extract_all"]),
     ("Build analysis tables (dbt)",     [DBT, "build"]),
     ("Write yesterday's brief",         [PYTHON, "-m", "pipeline.build_brief", YESTERDAY]),
+    ("Build public website",            [PYTHON, "-m", "pipeline.build_site"]),
 ]
 
 
